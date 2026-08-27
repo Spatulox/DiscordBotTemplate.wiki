@@ -5,7 +5,7 @@ written in TypeScript. Login, logging, module toggling, interaction routing and 
 deployment are already wired. The repository only contains what is specific to *your*
 bot.
 
-Tthe wiki have been AI Generated based on the code and manually reviewed and updated.
+The wiki have been AI Generated based on the code and manually reviewed and updated.
 
 <br>
 
