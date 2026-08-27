@@ -2,7 +2,7 @@
 
 **DiscordBotTemplate** is a ready-to-use [discord.js](https://discord.js.org) bot starter
 written in TypeScript. Login, logging, module toggling, interaction routing and command
-deployment are already wired — the repository only contains what is specific to *your*
+deployment are already wired. The repository only contains what is specific to *your*
 bot.
 
 Some parts of the wiki have been AI Generated based on the code and manually reviewed and updated
@@ -41,13 +41,13 @@ to the wiki of the repository that owns the concept.
 
 ## This wiki provides
 
-- [01 - Getting Started](https://github.com/Spatulox/DiscordBotTemplate/wiki/01-%E2%80%90-Getting-Started) — from an empty Discord application to a bot online
-- [02 - Project Layout](https://github.com/Spatulox/DiscordBotTemplate/wiki/02-%E2%80%90-Project-Layout) — what every file is for, and which ones you edit
-- [03 - Interactions](https://github.com/Spatulox/DiscordBotTemplate/wiki/03-%E2%80%90-Interactions) — adding a slash command, a button, a modal
-- [04 - Modules](https://github.com/Spatulox/DiscordBotTemplate/wiki/04-%E2%80%90-Modules) — toggleable features and the ModuleUI panel
-- [05 - Dev vs Prod](https://github.com/Spatulox/DiscordBotTemplate/wiki/05-%E2%80%90-Dev-vs-Prod) — running a dev bot and a prod bot side by side
-- [06 - Multi Bot](https://github.com/Spatulox/DiscordBotTemplate/wiki/06-%E2%80%90-Multi-Bot) — several bots in one repository (`feat/multi-bot`)
-- [07 - The Ecosystem](https://github.com/Spatulox/DiscordBotTemplate/wiki/07-%E2%80%90-The-Ecosystem) — where each class lives, and which wiki to open
+- [01 - Getting Started](https://github.com/Spatulox/DiscordBotTemplate/wiki/01-%E2%80%90-Getting-Started) : from an empty Discord application to a bot online
+- [02 - Project Layout](https://github.com/Spatulox/DiscordBotTemplate/wiki/02-%E2%80%90-Project-Layout) : what every file is for, and which ones you edit
+- [03 - Interactions](https://github.com/Spatulox/DiscordBotTemplate/wiki/03-%E2%80%90-Interactions) : adding a slash command, a button, a modal
+- [04 - Modules](https://github.com/Spatulox/DiscordBotTemplate/wiki/04-%E2%80%90-Modules) : toggleable features and the ModuleUI panel
+- [05 - Dev vs Prod](https://github.com/Spatulox/DiscordBotTemplate/wiki/05-%E2%80%90-Dev-vs-Prod) : running a dev bot and a prod bot side by side
+- [06 - Multi Bot](https://github.com/Spatulox/DiscordBotTemplate/wiki/06-%E2%80%90-Multi-Bot) : several bots in one repository (`feat/multi-bot`)
+- [07 - The Ecosystem](https://github.com/Spatulox/DiscordBotTemplate/wiki/07-%E2%80%90-The-Ecosystem) : where each class lives, and which wiki to open
 
 <br>
 
@@ -55,7 +55,7 @@ to the wiki of the repository that owns the concept.
 
 | Branch | What it is |
 |---|---|
-| `main` | **one bot** — the default, and what most of this wiki describes |
+| `main` | **one bot**, the default, and what most of this wiki describes |
 | `feat/multi-bot` | **several bots** in one repository, with a shared `src/share/` folder |
 
 ***

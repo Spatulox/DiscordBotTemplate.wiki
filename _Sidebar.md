@@ -10,10 +10,10 @@
 
 **Ecosystem**
 
-- [SimpleDiscordBot](https://github.com/spatulox-discord/SimpleDiscordBot/wiki) — `Bot`, managers
-- [discord-module](https://github.com/spatulox-discord/discord-module/wiki) — modules, interactions
-- [DiscordInteractionManager](https://github.com/spatulox-discord/DiscordInteractionManager#readme) — the `dim` CLI
-- [utils](https://github.com/spatulox-discord/utils/wiki) — `Time`, `Log`, caches
+- [SimpleDiscordBot](https://github.com/spatulox-discord/SimpleDiscordBot/wiki) : `Bot`, managers
+- [discord-module](https://github.com/spatulox-discord/discord-module/wiki) : modules, interactions
+- [DiscordInteractionManager](https://github.com/spatulox-discord/DiscordInteractionManager#readme) : the `dim` CLI
+- [utils](https://github.com/spatulox-discord/utils/wiki) : `Time`, `Log`, caches
 
 ***
 

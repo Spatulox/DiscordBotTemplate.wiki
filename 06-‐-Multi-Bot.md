@@ -53,7 +53,7 @@ cp src/bot_one/.env.bot_one.example src/bot_one/.env.bot_one
 cp src/bot_two/.env.bot_two.example src/bot_two/.env.bot_two
 ```
 
-**One Discord application per bot** — fill `DISCORD_BOT_TOKEN` and `DISCORD_BOT_CLIENTID`
+**One Discord application per bot**. Fill `DISCORD_BOT_TOKEN` and `DISCORD_BOT_CLIENTID`
 in each file, then the ids in each `src/<bot>/src/constantes.ts`.
 
 ```bash
@@ -75,7 +75,7 @@ CACHE_FOLDER=./src/bot_one
 
 <br>
 
-## `BotType` — how a bot names itself
+## `BotType` : how a bot names itself
 
 ```ts
 export enum BotType {
@@ -84,7 +84,7 @@ export enum BotType {
 }
 ```
 
-**The value must match the folder name** — it is what builds the path to the handler json.
+**The value must match the folder name**, it is what builds the path to the handler json.
 `HandlersPath` takes it as its first argument :
 
 ```ts
@@ -107,7 +107,7 @@ export class RegisterInteraction {
 ```
 
 Note that `HANDLERS_PATHS` in `src/share/HandlersPath.ts` is a **single whitelist for every
-bot combined** — a json name only has to appear once, whichever bot owns it.
+bot combined** : a json name only has to appear once, whichever bot owns it.
 
 <br>
 
@@ -148,15 +148,15 @@ this.manager.register(new LogMessages(RegisterModules.BOT))
 
 ## What the example bots show
 
-- **`/example`** on bot one and **`/example_two`** on bot two — a command belonging to a
+- **`/example`** on bot one and **`/example_two`** on bot two : a command belonging to a
   single bot, living in `src/<bot>/src/interactions/commands/`.
-- **`/ping`** on **both** — one implementation in
+- **`/ping`** on **both** : one implementation in
   `src/share/interactions/commands/ping.ts`, registered twice, each bot loading its own
   `handler/commands/shared_example.json`. The two json files declare the same `name`, so
   the command looks identical on Discord while each bot deploys and owns its own copy.
-- **`LogMessages`** — one shared module registered by both bots, told which bot it belongs
+- **`LogMessages`** : one shared module registered by both bots, told which bot it belongs
   to.
-- **`ExampleModule`** — a module only one bot needs.
+- **`ExampleModule`** : a module only one bot needs.
 
 The shared `ping` also shows how to keep a shared handler bot-aware without a `BotType` :
 it reads `Bot.config.botName`, which is per-process.
@@ -172,7 +172,7 @@ await interaction.reply({
 ## Deploying the interactions
 
 `dim` is a **separate process** and calls `dotenv.config()` with no argument, so it only
-ever reads a `.env` at the repository root — never `src/<bot>/.env.<bot>`. Run it **once
+ever reads a `.env` at the repository root, never `src/<bot>/.env.<bot>`. Run it **once
 per bot**, giving it that bot's variables :
 
 ```bash
@@ -192,8 +192,8 @@ always has to be provided.
 
 </details>
 
-The rest — generating the json, the field-ownership table, changing an interaction's
-scope — is identical to the single-bot branch, see
+The rest (generating the json, the field-ownership table, changing an interaction's
+scope) is identical to the single-bot branch, see
 [03 - Interactions](https://github.com/Spatulox/DiscordBotTemplate/wiki/03-%E2%80%90-Interactions).
 
 <br>
@@ -201,7 +201,7 @@ scope — is identical to the single-bot branch, see
 ## Add a third bot
 
 1. Copy `src/bot_one/` to `src/bot_three/`.
-2. Add `BOT_THREE = "bot_three"` to `src/share/BotType.ts` — the value must match the
+2. Add `BOT_THREE = "bot_three"` to `src/share/BotType.ts`, the value must match the
    folder name.
 3. In the new folder, update `dotenv.config({path})` in `index.ts`, `botName`, the `BOT`
    constant in both `Register*.ts`, and the `name` of every `handler/**/*.json` so it does

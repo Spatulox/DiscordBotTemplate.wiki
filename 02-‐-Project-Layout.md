@@ -24,12 +24,12 @@ src/
     rateLimiter.ts        per-user rate limit helper
 ```
 
-Only `interactions/commands/` ships with a file — create the other interaction folders
+Only `interactions/commands/` ships with a file. Create the other interaction folders
 when you actually need them.
 
 <br>
 
-## `src/index.ts` — the entry point
+## `src/index.ts` : the entry point
 
 Three things happen here, in this order.
 
@@ -46,7 +46,7 @@ dotenv.config({path: "./.env"});
 import {Bot, BotConfig, Time} from "@spatulox/simplediscordbot"
 ```
 
-**2. The `BotConfig`.** Name of the bot and where each log level goes — console, a Discord
+**2. The `BotConfig`.** Name of the bot and where each log level goes : console, a Discord
 channel, or both. Flip `discord: true` on the levels you want mirrored into Discord.
 
 ```ts
@@ -63,7 +63,7 @@ const config: BotConfig = {
 const bot = new Bot(client, config);
 ```
 
-`new Bot(...)` performs the login on its own — there is no `client.login()` to call.
+`new Bot(...)` performs the login on its own, there is no `client.login()` to call.
 The config also accepts `defaultSimpleColor`; see the
 [SimpleDiscordBot wiki](https://github.com/spatulox-discord/SimpleDiscordBot/wiki/01-%E2%80%90-Starting).
 
@@ -90,7 +90,7 @@ bot.client.once(Events.ClientReady, async () => {
 
 <br>
 
-## `src/client.ts` — intents
+## `src/client.ts` : intents
 
 A plain discord.js `Client`. The template enables a broad set of intents so the examples
 work; trim it to what your bot actually needs.
@@ -112,17 +112,17 @@ export const client = new Client({ intents: [
 
 <br>
 
-## `src/constantes.ts` — your ids
+## `src/constantes.ts` : your ids
 
 Two frozen objects, `DEV_CHANNELS` and `PROD_CHANNELS`, and `BotEnv.dev` picks one.
 Add your own ids here rather than scattering literals across the code.
 
 > Discord regexes and the zero-width `SPACE` constant already exist in `DiscordRegex`,
-> exported by `@spatulox/simplediscordbot` — import it instead of redefining them.
+> exported by `@spatulox/simplediscordbot`. Import it instead of redefining them.
 
 <br>
 
-## `src/activities.ts` — the presence
+## `src/activities.ts` : the presence
 
 A `RandomBotActivity` array, rotated by `Bot.setRandomActivity(activities, interval)`.
 The interval in `index.ts` uses `Time.hour.HOUR_01.toMilliseconds()`.
@@ -136,14 +136,14 @@ export const activities: RandomBotActivity = [
 
 <br>
 
-## `src/utils/` — the plumbing
+## `src/utils/` : the plumbing
 
 | File | Role |
 |---|---|
 | `HandlersPath.ts` | `Handlers.load(category, name)` reads the interaction json, dev or prod, with an in-memory cache and a typed whitelist |
 | `RegisterInteractions.ts` | one private method per interaction type, all called by `RegisterInteraction.create()` |
 | `RegisterModules.ts` | `register()` every module, then `enableAll()` |
-| `rateLimiter.ts` | `isUserRateLimited(interaction, limiter, ms)` — replies ephemerally and returns `true` so a command can early-return |
+| `rateLimiter.ts` | `isUserRateLimited(interaction, limiter, ms)`, replies ephemerally and returns `true` so a command can early-return |
 
 `RegisterInteractions` and `RegisterModules` share the same shape : a private constructor
 plus a static async `create()`, so the async work is done before the object is handed
@@ -151,10 +151,10 @@ back.
 
 <br>
 
-## `handler/` — the interaction manifests
+## `handler/` : the interaction manifests
 
 Json files describing your slash commands and context menus to Discord. **You do not write
-them by hand** — the `dim` CLI generates them and writes the Discord-assigned `id` back
+them by hand**. The `dim` CLI generates them and writes the Discord-assigned `id` back
 into them after the first deploy. See
 [03 - Interactions](https://github.com/Spatulox/DiscordBotTemplate/wiki/03-%E2%80%90-Interactions).
 
@@ -162,7 +162,7 @@ into them after the first deploy. See
 
 ## Tooling
 
-`tsconfig.json` is deliberately strict — `strict`, `noUnusedLocals`, `noUnusedParameters`,
+`tsconfig.json` is deliberately strict : `strict`, `noUnusedLocals`, `noUnusedParameters`,
 `noUncheckedIndexedAccess`, `noFallthroughCasesInSwitch`, `module: nodenext`.
 Expect the compiler to complain about an unused import; that is the point.
 

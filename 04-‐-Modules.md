@@ -2,10 +2,10 @@
 
 A **module** groups one feature and the Discord events it listens to. The `ModuleManager`
 binds the handlers declared by a module when it is enabled, and unbinds them when it is
-disabled — live, without restarting the bot.
+disabled. All of it live, without restarting the bot.
 
 Anything that reacts to a Discord *event* belongs in a module. Anything that reacts to a
-*command* belongs in `src/interactions/` — see
+*command* belongs in `src/interactions/`, see
 [03 - Interactions](https://github.com/Spatulox/DiscordBotTemplate/wiki/03-%E2%80%90-Interactions).
 
 <br>
@@ -13,8 +13,8 @@ Anything that reacts to a Discord *event* belongs in a module. Anything that rea
 ## Writing a module
 
 Extend `Module`, give it a `name` and a `description` (both shown in the UI panel), and
-declare an `events` getter. That is the whole contract — `ExampleModule`, shipped with the
-template :
+declare an `events` getter. That is the whole contract. Here is `ExampleModule`,
+shipped with the template :
 
 ```ts
 import {Module, ModuleEventsMap} from "@spatulox/discord-module";
@@ -39,7 +39,7 @@ export class ExampleModule extends Module {
 }
 ```
 
-> Only the events you declare are bound — nothing else is attached to the client.
+> Only the events you declare are bound, nothing else is attached to the client.
 > An event can also map to an **array** of handlers.
 >
 > The arrow function is what keeps `this` pointing at the module. Handing over
@@ -61,7 +61,7 @@ private async init() {
 }
 ```
 
-`ModuleManager` is a singleton — `createOrGetInstance(Bot.client)` gives you the one
+`ModuleManager` is a singleton : `createOrGetInstance(Bot.client)` gives you the one
 instance for the process. **A module is disabled by default**, hence the `enableAll()`.
 
 <br>
@@ -75,7 +75,7 @@ new ModuleUI(client, CHANNELS.module_ui)
 ```
 
 One entry per registered module, with a toggle. Flipping it stops the module's handlers
-from firing immediately — no restart, no redeploy.
+from firing immediately, no restart, no redeploy.
 
 > Put that channel somewhere only your staff can see. Anyone able to press the buttons can
 > turn any feature of the bot off.
@@ -98,12 +98,12 @@ from firing immediately — no restart, no redeploy.
 | `MultiModule` | a group of modules presented as one entry in the UI |
 
 They are fully documented in the
-[discord-module wiki → Modules](https://github.com/spatulox-discord/discord-module/wiki/01-%E2%80%90-Modules) —
-this wiki does not repeat it.
+[discord-module wiki → Modules](https://github.com/spatulox-discord/discord-module/wiki/01-%E2%80%90-Modules).
+This wiki does not repeat it.
 
 Persistence goes through `CacheManager`, which writes a `.utilscache/` folder. The
 `CACHE_FOLDER` env variable sets where that folder is created, relative to the working
-directory — useful when several bots run from the same repository, see
+directory, useful when several bots run from the same repository, see
 [06 - Multi Bot](https://github.com/Spatulox/DiscordBotTemplate/wiki/06-%E2%80%90-Multi-Bot).
 
 <br>
@@ -112,7 +112,7 @@ directory — useful when several bots run from the same repository, see
 
 A slash command handler can ask the `ModuleRegistry` for a live module instance rather
 than building its own. This is why `index.ts` calls `RegisterModules.create()` **before**
-`RegisterInteraction.create()` — the instances have to exist first.
+`RegisterInteraction.create()` : the instances have to exist first.
 
 The registry API is described in the
 [discord-module wiki → Modules → Module Registry](https://github.com/spatulox-discord/discord-module/wiki/01-%E2%80%90-Modules).

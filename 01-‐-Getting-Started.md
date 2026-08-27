@@ -1,7 +1,7 @@
 ## Overview
 
 From an empty Discord application to a bot answering `/example`, in five steps.
-The framework handles the login and the logging, so there is no boilerplate to write —
+The framework handles the login and the logging, so there is no boilerplate to write,
 only values to fill in.
 
 > Everything on this page describes the `main` branch (one bot).
@@ -17,7 +17,7 @@ Resources :
 - [Youtube video about the dev portal](https://youtu.be/zrNloK9b1ro)
 
 Keep two things from that page : the **bot token** and the **application (client) id**.
-Invite the bot to a server you own — you will need channel ids from it in step 3.
+Invite the bot to a server you own : you will need channel ids from it in step 3.
 
 <br>
 
@@ -43,16 +43,16 @@ cp .env.example .env
 | Variable | What it is |
 |---|---|
 | `DISCORD_BOT_TOKEN` | your bot token, from the dev portal |
-| `DISCORD_BOT_CLIENTID` | the application id — used by the `dim` CLI to deploy interactions |
+| `DISCORD_BOT_CLIENTID` | the application id, used by the `dim` CLI to deploy interactions |
 | `DISCORD_BOT_DEV` | **any non-empty value = dev mode**. Leave it *empty* for production |
 | `DISCORD_INTERACTION_FOLDER` | folder scanned by `dim`. The template sets it to `./handler` |
 | `CACHE_FOLDER` | prefix where `CacheManager` creates its `.utilscache/` folder |
 
-> `DISCORD_BOT_DEV=false` still counts as dev — the variable is tested for emptiness,
+> `DISCORD_BOT_DEV=false` still counts as dev : the variable is tested for emptiness,
 > not for the string `"false"`. See [05 - Dev vs Prod](https://github.com/Spatulox/DiscordBotTemplate/wiki/05-%E2%80%90-Dev-vs-Prod).
 
 > `dim` defaults to a folder named `handlers`, this template uses the singular `handler`.
-> That is exactly why `DISCORD_INTERACTION_FOLDER` is set in `.env` — change one, change
+> That is exactly why `DISCORD_INTERACTION_FOLDER` is set in `.env`. Change one, change
 > the other.
 
 <br>
@@ -80,7 +80,7 @@ export const CHANNELS = BotEnv.dev ? DEV_CHANNELS : PROD_CHANNELS;
 export const GUILD_ID = BotEnv.dev ? "your-dev-guild-id" : "your-guild-id";
 ```
 
-`module_ui` is the channel where the module control panel will be posted — see
+`module_ui` is the channel where the module control panel will be posted, see
 [04 - Modules](https://github.com/Spatulox/DiscordBotTemplate/wiki/04-%E2%80%90-Modules).
 
 <details>
@@ -108,13 +108,13 @@ npm start       # build then run dist/
 
 ## What you get out of the box
 
-- **`/example`** — a slash command with one optional `name` option, rate limited to once
+- **`/example`** : a slash command with one optional `name` option, rate limited to once
   every 20 seconds per user, replying with an embed.
   Its json lives in `handler/commands/example.json`, its code in
   `src/interactions/commands/example.ts`.
-- **`ExampleModule`** — a module logging every human message, that can be turned off
+- **`ExampleModule`** : a module logging every human message, that can be turned off
   without restarting the bot.
-- **The ModuleUI panel** — posted in the `module_ui` channel, one button per module.
+- **The ModuleUI panel** : posted in the `module_ui` channel, one button per module.
 
 The slash command still has to be **deployed to Discord** before it shows up in the
 client. That is the `dim` CLI, and the subject of

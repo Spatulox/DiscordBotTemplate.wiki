@@ -4,7 +4,7 @@ An interaction in this template is always two halves : a **json manifest** telli
 the command exists, and a **TypeScript function** running when someone uses it.
 `dim` owns the first half, `RegisterInteractions.ts` wires the second.
 
-Buttons, modals and select menus have no json at all — they are created at runtime, so
+Buttons, modals and select menus have no json at all, they are created at runtime, so
 their "name" is simply the `customId` you set on the component.
 
 <br>
@@ -31,13 +31,13 @@ npx dim
 
 - **Generate Files** walks you through name, description, options, permissions and scope,
   then writes the json into the right folder.
-- **Manage Interactions** deploys it to Discord, and writes back the id Discord assigned —
-  **commit that id**, it is what later updates target.
+- **Manage Interactions** deploys it to Discord, and writes back the id Discord assigned.
+  **Commit that id**, it is what later updates target.
 - Listing can also pull commands already registered on Discord back down into json files,
   under `generated_commands/`.
 
 `dim` reads and writes `<DISCORD_INTERACTION_FOLDER>/<category>`, appending `_dev` when
-`DISCORD_BOT_DEV` is set — the exact convention `src/utils/HandlersPath.ts` uses to read
+`DISCORD_BOT_DEV` is set, the exact convention `src/utils/HandlersPath.ts` uses to read
 them back at runtime.
 
 <br>
@@ -48,7 +48,7 @@ them back at runtime.
 
 `npx dim` → **Generate Files** → slash command. It writes `handler/commands/mycommand.json`.
 
-Run it **twice** — once with `DISCORD_BOT_DEV` set and once without — to get the `_dev`
+Run it **twice**, once with `DISCORD_BOT_DEV` set and once without, to get the `_dev`
 twin, giving the dev one a different `name`. That is what lets your dev bot and your prod
 bot coexist on the same server.
 
@@ -99,8 +99,8 @@ runtime one.
 
 ### Step 3 : write the handler
 
-`src/interactions/commands/mycommand.ts`. The shipped `example.ts` is the shape to copy —
-rate limit, try/catch, reply with an embed :
+`src/interactions/commands/mycommand.ts`. The shipped `example.ts` is the shape to copy,
+with a rate limit, a try/catch and a reply as an embed :
 
 ```ts
 import {ChatInputCommandInteraction} from "discord.js";
@@ -131,7 +131,7 @@ export async function example(interaction: ChatInputCommandInteraction) {
 ### Step 4 : register it
 
 In `src/utils/RegisterInteractions.ts`. Note that the name given to `registerSlash` comes
-**from the json**, not from a literal — so the dev and prod names are handled for free :
+**from the json**, not from a literal, so the dev and prod names are handled for free :
 
 ```ts
 private async slash() {
@@ -149,7 +149,7 @@ appear; guild-scoped ones are instant.
 
 ## Buttons, modals, select menus
 
-Same wiring, minus steps 1, 2 and 5 — there is nothing to deploy. The name is the
+Same wiring, minus steps 1, 2 and 5, there is nothing to deploy. The name is the
 `customId` you gave the component :
 
 ```ts
@@ -167,10 +167,10 @@ private async select_menu() {
 ```
 
 `InteractionMatchType.START_WITH` lets a single handler serve every `customId` sharing a
-prefix — handy for paginated or per-item buttons (`page_1`, `page_2`, …).
+prefix, handy for paginated or per-item buttons (`page_1`, `page_2`, …).
 
 > Registering a **method** of a class needs care : passing `instance.method` loses `this`.
-> Wrap it — `registerButton("id", (i) => instance.method(i))`. The
+> Wrap it : `registerButton("id", (i) => instance.method(i))`. The
 > [discord-module wiki → Interactions](https://github.com/spatulox-discord/discord-module/wiki/02-%E2%80%90-Interactions)
 > covers this in detail.
 
@@ -181,10 +181,10 @@ prefix — handy for paginated or per-item buttons (`page_1`, `page_2`, …).
 | Field | Who fills it |
 |---|---|
 | `name`, `description`, `options`, `contexts`… | you, through the generator |
-| `command_scope` | you, at generation time — `"global"` or `"guild"` |
-| `default_member_permissions_string` | you — an array of discord.js `PermissionFlagsBits` keys, e.g. `["ModerateMembers"]`, empty for everyone |
+| `command_scope` | you, at generation time : `"global"` or `"guild"` |
+| `default_member_permissions_string` | you : an array of discord.js `PermissionFlagsBits` keys, e.g. `["ModerateMembers"]`, empty for everyone |
 | `default_member_permissions` | `dim`, computed from the field above |
-| `id` | `dim`, after the first deploy — a string when global, a `{guildId: id}` map when guild-scoped |
+| `id` | `dim`, after the first deploy : a string when global, a `{guildId: id}` map when guild-scoped |
 
 > **Changing the scope of an existing interaction** needs **both** `command_scope` **and**
 > `id` edited to the matching shape. A plain update will not do it.
@@ -193,6 +193,6 @@ prefix — handy for paginated or per-item buttons (`page_1`, `page_2`, …).
 
 ## Not supported
 
-- **Components** are not registered on Discord, so `dim` does not manage them — that is
+- **Components** are not registered on Discord, so `dim` does not manage them. That is
   why buttons, modals and select menus skip the json entirely.
 - **Activities** are a separate Discord product and are out of scope.

@@ -1,7 +1,7 @@
 ## Overview
 
 The template is thin on purpose : almost everything it uses comes from four other
-repositories. This page is the reference desk — *"where does this class live, and which
+repositories. This page is the reference desk : *"where does this class live, and which
 wiki do I open ?"*
 
 ```
@@ -34,27 +34,27 @@ wiki do I open ?"*
 
 > `Time`, `Log`, `SimpleMutex`, `FileManager` and `CacheManager` actually live in
 > `@spatulox/utils` and are **re-exported** by `@spatulox/simplediscordbot` for backward
-> compatibility. Importing them from either package works and gives the same class —
-> the template imports them from `simplediscordbot` so there is one dependency less to
+> compatibility. Importing them from either package works and gives the same class.
+> The template imports them from `simplediscordbot` so there is one dependency less to
 > declare.
 
 <br>
 
 ## The repositories
 
-### [SimpleDiscordBot](https://github.com/spatulox-discord/SimpleDiscordBot) — `@spatulox/simplediscordbot`
+### [SimpleDiscordBot](https://github.com/spatulox-discord/SimpleDiscordBot) : `@spatulox/simplediscordbot`
 
 The framework layer over discord.js. `new Bot(client, config)` performs the login and
-installs the logging system; the *managers* are where its value is — builders for embeds,
+installs the logging system; the *managers* are where its value is : builders for embeds,
 components, buttons, modals, select menus, and wrappers around guilds, channels, roles,
 invites and users.
 
 The template uses `Bot`, `BotConfig`, `BotEnv`, `EmbedManager`, `Time` and `FileManager`.
 
-📖 [Wiki](https://github.com/spatulox-discord/SimpleDiscordBot/wiki) —
-5 pages : Starting, Bot Log, Message & Interaction wrapper, Managers, Other Tools.
+📖 [Wiki](https://github.com/spatulox-discord/SimpleDiscordBot/wiki), 5 pages :
+Starting, Bot Log, Message & Interaction wrapper, Managers, Other Tools.
 
-### [discord-module](https://github.com/spatulox-discord/discord-module) — `@spatulox/discord-module`
+### [discord-module](https://github.com/spatulox-discord/discord-module) : `@spatulox/discord-module`
 
 The module system and the interaction router. A module declares the Discord events it
 listens to and can be toggled live; `InteractionsManager` maps interaction names to
@@ -62,28 +62,28 @@ functions so there is no giant `switch` on `interaction.commandName`.
 
 The template uses `Module`, `ModuleManager`, `ModuleUI` and `InteractionsManager`.
 
-📖 [Wiki](https://github.com/spatulox-discord/discord-module/wiki) —
-3 pages : Modules, Interactions, ModuleUI.
+📖 [Wiki](https://github.com/spatulox-discord/discord-module/wiki), 3 pages :
+Modules, Interactions, ModuleUI.
 
-### [DiscordInteractionManager](https://github.com/spatulox-discord/DiscordInteractionManager) — `dim`
+### [DiscordInteractionManager](https://github.com/spatulox-discord/DiscordInteractionManager) : `dim`
 
 The interactive CLI that generates the interaction json files and deploys, updates,
-deletes and lists them on Discord. It is a **development tool**, not a runtime dependency —
-you run it by hand when a command changes.
+deletes and lists them on Discord. It is a **development tool**, not a runtime dependency.
+You run it by hand when a command changes.
 
-📖 [README](https://github.com/spatulox-discord/DiscordInteractionManager#readme) —
-no wiki yet; the README is complete.
+📖 [README](https://github.com/spatulox-discord/DiscordInteractionManager#readme), no wiki yet ;
+the README is complete.
 See also [03 - Interactions](https://github.com/Spatulox/DiscordBotTemplate/wiki/03-%E2%80%90-Interactions)
 for how the template wires it in.
 
-### [utils](https://github.com/spatulox-discord/utils) — `@spatulox/utils`
+### [utils](https://github.com/spatulox-discord/utils) : `@spatulox/utils`
 
 Discord-agnostic Node utilities shared by the two packages above : `Time` (readable
 durations), `Log`, `SimpleMutex`, `FileManager` and `CacheManager` (the `.utilscache/`
 folder, relocatable with `CACHE_FOLDER`), plus `InternetChecker`.
 
-📖 [Wiki](https://github.com/spatulox-discord/utils/wiki) —
-5 pages : FileManager, CacheManager, Time, Log, SimpleMutex.
+📖 [Wiki](https://github.com/spatulox-discord/utils/wiki), 5 pages :
+FileManager, CacheManager, Time, Log, SimpleMutex.
 
 <br>
 
@@ -107,7 +107,7 @@ installs a single flat copy on its own. Add it to `package.json` only if you wan
 import from it directly rather than through the re-exports.
 
 `discord.js` is a **peer dependency** of both packages, so the version resolved here is
-the one everybody uses — no duplicated discord.js in `node_modules`.
+the one everybody uses, no duplicated discord.js in `node_modules`.
 
 `dim` needs no entry either : `@spatulox/discord-interaction-manager` ships as a
 dependency of `@spatulox/simplediscordbot`, which is why `npx dim` works right after

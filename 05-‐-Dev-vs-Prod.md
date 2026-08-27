@@ -36,7 +36,7 @@ private static get path(): string {
 // -> ./handler/commands_dev/example.json  in dev
 ```
 
-The `_dev` json must declare a **different `name`** — that is what lets both bots be
+The `_dev` json must declare a **different `name`**, that is what lets both bots be
 registered on Discord at the same time :
 
 | File | `name` |
@@ -63,7 +63,7 @@ deploys from `commands_dev/` and `context_menu_dev/`.
 
 > This is the point of the whole thing : you can break, redeploy and delete your dev
 > interactions freely without ever touching the `id` fields of the production ones.
-> Overwriting a production `id` does not update the command — it creates a second one.
+> Overwriting a production `id` does not update the command, it creates a second one.
 
 <br>
 
@@ -75,14 +75,14 @@ npm start       # clear, tsc build, then node dist/
 ```
 
 > Always run from the **repository root**. `HandlersPath` builds paths like
-> `./handler/commands/example.json` and `index.ts` loads `./.env` — both relative to the
+> `./handler/commands/example.json` and `index.ts` loads `./.env`, both relative to the
 > current working directory, not to the source file.
 
 <br>
 
 ## A working setup
 
-Two Discord applications, two tokens, one `.env` you swap — or two files and
+Two Discord applications, two tokens, one `.env` you swap, or two files and
 `dotenv.config({path})` pointed at the right one.
 
 | | dev bot | prod bot |
@@ -109,7 +109,7 @@ debug: {channelId: CHANNELS.error, console: true, discord: false}
 ```
 
 Turning `discord: true` on for `error` and `warn` in production gives you an alert channel
-for free. Leave `debug` off — it is noisy.
+for free. Leave `debug` off, it is noisy.
 
 Details in the
 [SimpleDiscordBot wiki → Bot Log](https://github.com/spatulox-discord/SimpleDiscordBot/wiki/02-%E2%80%90-Bot-Log).
