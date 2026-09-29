@@ -37,7 +37,7 @@ npx dim
   under `generated_commands/`.
 
 `dim` reads and writes `<DISCORD_INTERACTION_FOLDER>/<category>`, appending `_dev` when
-`DISCORD_BOT_DEV` is set, the exact convention `src/utils/HandlersPath.ts` uses to read
+`DISCORD_BOT_DEV=true`, the exact convention `src/utils/HandlersPath.ts` uses to read
 them back at runtime.
 
 <br>
@@ -48,7 +48,7 @@ them back at runtime.
 
 `npx dim` → **Generate Files** → slash command. It writes `handler/commands/mycommand.json`.
 
-Run it **twice**, once with `DISCORD_BOT_DEV` set and once without, to get the `_dev`
+Run it **twice**, once with `DISCORD_BOT_DEV=true` and once with `false`, to get the `_dev`
 twin, giving the dev one a different `name`. That is what lets your dev bot and your prod
 bot coexist on the same server.
 

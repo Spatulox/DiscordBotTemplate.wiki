@@ -93,12 +93,12 @@ From `package.json` on `main` :
 
 | Dependency | Range |
 |---|---|
-| `@spatulox/simplediscordbot` | `^3.0.2` |
-| `@spatulox/discord-module` | `^0.10.1` |
+| `@spatulox/simplediscordbot` | `^4.0.0` |
+| `@spatulox/discord-module` | `^0.10.2` |
 | `discord.js` | `^14.26.0` |
 | `@discordjs/builders` | `^1.9.0` |
 | `discord.js-rate-limiter` | `^1.3.2` |
-| `dotenv` | `^17.3.1` |
+| `dotenv` | `^18.0.0` |
 | `node-schedule` | `^2.1.1` |
 
 `@spatulox/utils` is not listed : it is a direct dependency of

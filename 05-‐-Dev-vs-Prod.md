@@ -6,18 +6,24 @@ able to sit on the same server without stepping on each other.
 
 <br>
 
-## The trap, first
+## Accepted values
 
 ```bash
 DISCORD_BOT_DEV=true     # dev
 DISCORD_BOT_DEV=1        # dev
-DISCORD_BOT_DEV=false    # STILL DEV
+DISCORD_BOT_DEV=false    # production
+DISCORD_BOT_DEV=0        # production
 DISCORD_BOT_DEV=         # production
 # variable absent        # production
 ```
 
-**Any non-empty value means dev.** The variable is tested for emptiness, not compared to
-the string `"false"`. For production, leave it empty or remove the line.
+> Since `@spatulox/simplediscordbot` 4.0.0, `false`, `0`, `no`, `off` and an empty value
+> all mean production. Before 4.0.0, **any non-empty value** meant dev, `false` included.
+
+> **Use `true` / `1` for dev, nothing else.** The bot (`BotEnv.dev`) treats every other
+> value (`yes`, `dev`...) as dev too, but the `dim` CLI only recognises `true` and `1` :
+> with `DISCORD_BOT_DEV=yes` the bot would load `commands_dev/` while `dim` deploys
+> `commands/`.
 
 <br>
 
@@ -58,7 +64,7 @@ export const GUILD_ID = BotEnv.dev ? "your-dev-guild-id" : "your-guild-id";
 
 ### 3. Where `dim` writes
 
-The CLI follows the same convention : with `DISCORD_BOT_DEV` set it generates into and
+The CLI follows the same convention : with `DISCORD_BOT_DEV=true` it generates into and
 deploys from `commands_dev/` and `context_menu_dev/`.
 
 > This is the point of the whole thing : you can break, redeploy and delete your dev
@@ -89,13 +95,13 @@ Two Discord applications, two tokens, one `.env` you swap, or two files and
 |---|---|---|
 | `DISCORD_BOT_TOKEN` | dev application | prod application |
 | `DISCORD_BOT_CLIENTID` | dev application | prod application |
-| `DISCORD_BOT_DEV` | `true` | *(empty)* |
+| `DISCORD_BOT_DEV` | `true` | `false` |
 | commands read from | `handler/commands_dev/` | `handler/commands/` |
 | command names | `example_dev` | `example` |
 | channels / guild | `DEV_CHANNELS` | `PROD_CHANNELS` |
 
-Going to production is then : deploy the prod json with `dim` (`DISCORD_BOT_DEV` empty),
-commit the ids it writes back, empty the variable, `npm start`.
+Going to production is then : deploy the prod json with `dim` (`DISCORD_BOT_DEV=false`),
+commit the ids it writes back, keep the variable at `false`, `npm start`.
 
 <br>
 

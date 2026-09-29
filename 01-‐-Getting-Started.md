@@ -44,12 +44,12 @@ cp .env.example .env
 |---|---|
 | `DISCORD_BOT_TOKEN` | your bot token, from the dev portal |
 | `DISCORD_BOT_CLIENTID` | the application id, used by the `dim` CLI to deploy interactions |
-| `DISCORD_BOT_DEV` | **any non-empty value = dev mode**. Leave it *empty* for production |
+| `DISCORD_BOT_DEV` | `true` = dev mode, `false` (or empty) = production |
 | `DISCORD_INTERACTION_FOLDER` | folder scanned by `dim`. The template sets it to `./handler` |
 | `CACHE_FOLDER` | prefix where `CacheManager` creates its `.utilscache/` folder |
 
-> `DISCORD_BOT_DEV=false` still counts as dev : the variable is tested for emptiness,
-> not for the string `"false"`. See [05 - Dev vs Prod](https://github.com/Spatulox/DiscordBotTemplate/wiki/05-%E2%80%90-Dev-vs-Prod).
+> Stick to `true` / `1` for dev : the bot accepts other values, the `dim` CLI does not.
+> See [05 - Dev vs Prod](https://github.com/Spatulox/DiscordBotTemplate/wiki/05-%E2%80%90-Dev-vs-Prod).
 
 > `dim` defaults to a folder named `handlers`, this template uses the singular `handler`.
 > That is exactly why `DISCORD_INTERACTION_FOLDER` is set in `.env`. Change one, change
