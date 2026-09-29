@@ -44,11 +44,12 @@ cp .env.example .env
 |---|---|
 | `DISCORD_BOT_TOKEN` | your bot token, from the dev portal |
 | `DISCORD_BOT_CLIENTID` | the application id, used by the `dim` CLI to deploy interactions |
-| `DISCORD_BOT_DEV` | `true` = dev mode, `false` (or empty) = production |
+| `DISCORD_BOT_DEV` | `true` (or `1`) = dev mode, anything else (`false`, empty...) = production |
 | `DISCORD_INTERACTION_FOLDER` | folder scanned by `dim`. The template sets it to `./handler` |
 | `CACHE_FOLDER` | prefix where `CacheManager` creates its `.utilscache/` folder |
 
-> Stick to `true` / `1` for dev : the bot accepts other values, the `dim` CLI does not.
+> Only `true` / `1` mean dev, for the bot and for `dim` alike. With simplediscordbot 3.x,
+> `false` still counted as dev.
 > See [05 - Dev vs Prod](https://github.com/Spatulox/DiscordBotTemplate/wiki/05-%E2%80%90-Dev-vs-Prod).
 
 > `dim` defaults to a folder named `handlers`, this template uses the singular `handler`.

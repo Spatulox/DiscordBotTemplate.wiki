@@ -13,17 +13,29 @@ DISCORD_BOT_DEV=true     # dev
 DISCORD_BOT_DEV=1        # dev
 DISCORD_BOT_DEV=false    # production
 DISCORD_BOT_DEV=0        # production
+DISCORD_BOT_DEV=yes      # production
 DISCORD_BOT_DEV=         # production
 # variable absent        # production
 ```
 
-> Since `@spatulox/simplediscordbot` 4.0.0, `false`, `0`, `no`, `off` and an empty value
-> all mean production. Before 4.0.0, **any non-empty value** meant dev, `false` included.
+**Only `true` or `1` mean dev** (case insensitive), anything else means production. The
+bot (`BotEnv.dev`) and the `dim` CLI follow the same rule, so they always agree on which
+of `commands/` or `commands_dev/` to use.
 
-> **Use `true` / `1` for dev, nothing else.** The bot (`BotEnv.dev`) treats every other
-> value (`yes`, `dev`...) as dev too, but the `dim` CLI only recognises `true` and `1` :
-> with `DISCORD_BOT_DEV=yes` the bot would load `commands_dev/` while `dim` deploys
-> `commands/`.
+<details>
+  <summary>simplediscordbot 4.0.0</summary>
+
+The bot treated every value as dev except `false`, `0`, `no`, `off` and an empty value,
+while `dim` only recognised `true` and `1` : with `DISCORD_BOT_DEV=yes` the bot loaded
+`commands_dev/` while `dim` deployed `commands/`.
+</details>
+
+<details>
+  <summary>simplediscordbot 3.x and older</summary>
+
+**Any non-empty value** meant dev, `false` included. For production the variable had to
+be empty or absent.
+</details>
 
 <br>
 
