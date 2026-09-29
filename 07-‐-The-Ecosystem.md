@@ -93,7 +93,7 @@ From `package.json` on `main` :
 
 | Dependency | Range |
 |---|---|
-| `@spatulox/simplediscordbot` | `^4.0.0` |
+| `@spatulox/simplediscordbot` | `^4.0.1` |
 | `@spatulox/discord-module` | `^0.11.1` |
 | `discord.js` | `^14.26.0` |
 | `@discordjs/builders` | `^1.9.0` |
