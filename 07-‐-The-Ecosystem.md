@@ -94,7 +94,7 @@ From `package.json` on `main` :
 | Dependency | Range |
 |---|---|
 | `@spatulox/simplediscordbot` | `^5.2.0` |
-| `@spatulox/discord-module` | `^0.11.1` |
+| `@spatulox/discord-module` | `^0.12.0` |
 | `discord.js` | `^14.28.1` |
 | `@discordjs/builders` | `^1.15.0` |
 | `discord.js-rate-limiter` | `^1.3.2` |
