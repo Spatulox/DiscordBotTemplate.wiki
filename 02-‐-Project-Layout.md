@@ -46,12 +46,10 @@ dotenv.config({path: "./.env"});
 import {Bot, BotConfig, Time} from "@spatulox/simplediscordbot"
 ```
 
-**2. The `BotConfig`.** Name of the bot and where each log level goes : console, a Discord
-channel, or both. Flip `discord: true` on the levels you want mirrored into Discord.
+**2. The `BotConfig`.** Where each log level goes : console, a Discord channel, or both. Flip `discord: true` on the levels you want mirrored into Discord.
 
 ```ts
 const config: BotConfig = {
-    botName: "My Bot",
     log: {
         info: {channelId: CHANNELS.log, console: true, discord: false},
         error: {channelId: CHANNELS.error, console: true, discord: false},
@@ -62,6 +60,9 @@ const config: BotConfig = {
 
 const bot = new Bot(client, config);
 ```
+
+The bot name is not configured here : it is read from the Discord account once the client
+is ready, and available as `Bot.botName` (read-only, empty before that).
 
 `new Bot(...)` performs the login on its own, there is no `client.login()` to call.
 The config also accepts `defaultSimpleColor`; see the

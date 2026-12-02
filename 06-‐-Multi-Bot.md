@@ -159,11 +159,11 @@ this.manager.register(new LogMessages(RegisterModules.BOT))
 - **`ExampleModule`** : a module only one bot needs.
 
 The shared `ping` also shows how to keep a shared handler bot-aware without a `BotType` :
-it reads `Bot.config.botName`, which is per-process.
+it reads `Bot.botName`, the name of the Discord account, which is per-process.
 
 ```ts
 await interaction.reply({
-    embeds: [EmbedManager.success(`Pong ! \`${latency}ms\` — from **${Bot.config.botName}**`)]
+    embeds: [EmbedManager.success(`Pong ! \`${latency}ms\` — from **${Bot.botName}**`)]
 })
 ```
 
@@ -203,7 +203,7 @@ scope) is identical to the single-bot branch, see
 1. Copy `src/bot_one/` to `src/bot_three/`.
 2. Add `BOT_THREE = "bot_three"` to `src/share/BotType.ts`, the value must match the
    folder name.
-3. In the new folder, update `dotenv.config({path})` in `index.ts`, `botName`, the `BOT`
+3. In the new folder, update `dotenv.config({path})` in `index.ts`, the `BOT`
    constant in both `Register*.ts`, and the `name` of every `handler/**/*.json` so it does
    not clash with another bot on the same server.
 4. Create `src/bot_three/.env.bot_three` with its own token,
