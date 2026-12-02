@@ -93,17 +93,19 @@ From `package.json` on `main` :
 
 | Dependency | Range |
 |---|---|
-| `@spatulox/simplediscordbot` | `^4.0.1` |
+| `@spatulox/simplediscordbot` | `^5.2.0` |
 | `@spatulox/discord-module` | `^0.11.1` |
-| `discord.js` | `^14.26.0` |
-| `@discordjs/builders` | `^1.9.0` |
+| `discord.js` | `^14.28.1` |
+| `@discordjs/builders` | `^1.15.0` |
 | `discord.js-rate-limiter` | `^1.3.2` |
-| `dotenv` | `^18.0.3` |
-| `node-schedule` | `^2.1.1` |
+| `dotenv` | `^18.0.9` |
+| `node-schedule` | `^2.1.2` |
 
 `@spatulox/utils` is not listed : it is a direct dependency of
 `@spatulox/simplediscordbot` and a peer dependency of `@spatulox/discord-module`, so npm
-installs a single flat copy on its own. Add it to `package.json` only if you want to
+installs a single flat copy on its own when both accept the same version. With
+simplediscordbot 5.2.0 (`^0.4.0`), that takes discord-module 0.12.0 or later : 0.11.x asks
+for `^0.2.0` and gets its own copy. Add it to `package.json` only if you want to
 import from it directly rather than through the re-exports.
 
 `discord.js` is a **peer dependency** of both packages, so the version resolved here is
